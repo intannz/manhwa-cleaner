@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manhwa-cleaner"
+version = "0.1.0"
+description = "Bubble-preserving Korean and English manhwa cleaning with layered PSD output"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24,<3",
+  "Pillow>=10.3,<14",
+  "opencv-python-headless>=4.10,<5",
+  "psd-tools>=1.11,<2",
+  "rapidocr>=3.10,<4",
+  "onnxruntime>=1.18,<2",
+]
+[project.optional-dependencies]
+lama = ["torch>=2.1"]
+test = ["pytest>=8"]
+[project.scripts]
+manhwa-cleaner = "manhwa_cleaner.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["manhwa_cleaner*"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
